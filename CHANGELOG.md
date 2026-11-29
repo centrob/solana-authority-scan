@@ -2,6 +2,17 @@
 
 All notable changes are listed here. Versions follow [semantic versioning](https://semver.org/).
 
+## 0.1.3 (2026-11-29)
+
+Security:
+
+- `curve25519-dalek` moves from 5.0.0 to 5.1.0, for
+  [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620) (incorrect scalar
+  multiplication in the AVX-512 backend). The scanner uses the crate only to check
+  whether an address is on the curve (point decompression, no scalar multiplication),
+  which the advisory does not cover, so no earlier result was affected. The upgrade
+  clears the advisory for anyone auditing the dependency tree.
+
 ## 0.1.2 (2026-10-27)
 
 Fixed:
