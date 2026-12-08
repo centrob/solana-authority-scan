@@ -2,6 +2,18 @@
 
 All notable changes are listed here. Versions follow [semantic versioning](https://semver.org/).
 
+## 0.1.4 (2026-12-08)
+
+Security:
+
+- `serde_json` moves from 1.0.152 to 1.0.157, for
+  [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649),
+  [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650) and
+  [RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659). The scanner
+  parses RPC responses and candidate files into `serde_json::Value`, so the stack overflow
+  on deeply nested untrusted input (0650) could stop a scan against a hostile RPC endpoint.
+  It never deserialises `RawValue` (0649) or `bool` map keys (0659).
+
 ## 0.1.3 (2026-11-29)
 
 Security:
