@@ -2,6 +2,14 @@
 
 All notable changes are listed here. Versions follow [semantic versioning](https://semver.org/).
 
+## 0.1.5 (2026-12-23)
+
+Changed:
+
+- `serde` moves from 1.0.229 to 1.0.230. 1.0.229 was yanked from crates.io, so the exact
+  pin in 0.1.4 no longer resolves for a crate without a lockfile. There is no security
+  advisory, and the scanner's behaviour does not change.
+
 ## 0.1.4 (2026-12-08)
 
 Security:
